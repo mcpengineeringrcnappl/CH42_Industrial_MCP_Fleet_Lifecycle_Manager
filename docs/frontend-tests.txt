@@ -1,0 +1,15 @@
+
+> mcp-ch42-industrial-mcp-fleet-lifecycle-manager@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.0 /tmp/chapter-frontend-nfFsrG
+
+ ✓ src/WorkflowLifecycle.test.tsx (2 tests) 125ms
+ ✓ src/learning.test.tsx (10 tests) 295ms
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  17:40:49
+   Duration  1.05s (environment 44%, tests 24%, transform 14%, setup 11%, import 7%)
+

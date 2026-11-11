@@ -1,0 +1,17 @@
+{
+  "chapter": 42,
+  "directory": "CH42_Industrial_MCP_Fleet_Lifecycle_Manager",
+  "title": "Industrial MCP Fleet Lifecycle Manager",
+  "status": "verified-sandbox-companion",
+  "verification_scope": "reliability-v2",
+  "verification_base": "python:3.13-slim",
+  "backend_tests": 30,
+  "frontend_tests": 12,
+  "database_role": "application DML allowed; schema DDL denied",
+  "packaged_without_bind_mounts": "passed",
+  "browser_checks": 19,
+  "screenshots": 18,
+  "verified_at": "2026-11-10T17:42:14.588Z",
+  "duration_seconds": 89,
+  "limits": "Bounded synthetic companion; external integrations and production qualification are not claimed."
+}

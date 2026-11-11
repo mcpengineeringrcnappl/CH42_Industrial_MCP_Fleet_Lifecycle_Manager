@@ -1,0 +1,177 @@
+{
+  "chapter": 42,
+  "title": "Industrial MCP Fleet Lifecycle Manager",
+  "concept": "MCP Lifecycle Management, Versioning, Upgrades and Retirement",
+  "domain": "Industrial IoT",
+  "policy": "Support staged rollout, compatibility policy, rollback, asset ownership and secure credential revocation.",
+  "entities": [
+    "Server instance",
+    "version",
+    "dependency",
+    "upgrade wave",
+    "retirement record"
+  ],
+  "capabilities": [
+    {
+      "name": "fleet_inventory",
+      "description": "Fleet inventory",
+      "server": "primary"
+    },
+    {
+      "name": "compatibility_status",
+      "description": "compatibility status",
+      "server": "primary"
+    },
+    {
+      "name": "upgrade_wave",
+      "description": "upgrade wave",
+      "server": "primary"
+    },
+    {
+      "name": "decommission_workflow",
+      "description": "decommission workflow",
+      "server": "primary"
+    }
+  ],
+  "servers": [
+    "primary"
+  ],
+  "read_only": false,
+  "workflow": "fleet-review",
+  "records": [
+    {
+      "id": "3aebda2e-f9bb-460b-b1bd-08a26e87f6ae",
+      "workspace": "workspace-east",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Server instance / synthetic alpha",
+      "kind": "Server instance",
+      "data": {
+        "instance": "fleet-instance-alpha",
+        "version": "1.0.0",
+        "compatible": true,
+        "dependents": 2,
+        "owner": "platform-operations"
+      }
+    },
+    {
+      "id": "3dd0b02a-547a-4f12-bdc4-b603f8053775",
+      "workspace": "workspace-east",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Server instance / synthetic beta",
+      "kind": "Server instance",
+      "data": {
+        "instance": "fleet-instance-alpha",
+        "version": "1.0.0",
+        "compatible": true,
+        "dependents": 2,
+        "owner": "platform-operations"
+      }
+    },
+    {
+      "id": "9581905f-1fb7-4e4c-b4a9-a4a71e956184",
+      "workspace": "workspace-west",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Server instance / synthetic alpha",
+      "kind": "Server instance",
+      "data": {
+        "instance": "fleet-instance-alpha",
+        "version": "1.0.0",
+        "compatible": true,
+        "dependents": 2,
+        "owner": "platform-operations"
+      }
+    },
+    {
+      "id": "5e45e912-6ccb-42e9-bb74-aa19beafd528",
+      "workspace": "workspace-west",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Server instance / synthetic beta",
+      "kind": "Server instance",
+      "data": {
+        "instance": "fleet-instance-alpha",
+        "version": "1.0.0",
+        "compatible": true,
+        "dependents": 2,
+        "owner": "platform-operations"
+      }
+    }
+  ],
+  "example_parameters": {
+    "action": "upgrade",
+    "wave_percent": 10,
+    "credentials_revoked": false
+  },
+  "denied_parameters": {
+    "action": "retire",
+    "wave_percent": 10,
+    "credentials_revoked": false
+  },
+  "parameter_schema": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "default": "upgrade",
+        "maxLength": 1000,
+        "enum": [
+          "upgrade",
+          "retire"
+        ]
+      },
+      "wave_percent": {
+        "type": "integer",
+        "default": 10,
+        "minimum": 1,
+        "maximum": 100
+      },
+      "credentials_revoked": {
+        "type": "boolean",
+        "default": false
+      }
+    },
+    "additionalProperties": false
+  },
+  "record_schema": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string"
+      },
+      "version": {
+        "type": "string"
+      },
+      "compatible": {
+        "type": "boolean"
+      },
+      "dependents": {
+        "type": "integer"
+      },
+      "owner": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "instance",
+      "version",
+      "compatible",
+      "dependents",
+      "owner"
+    ]
+  },
+  "ui_port": 5215,
+  "api_port": 8042,
+  "accent": "#365f88",
+  "personas": [
+    "Fleet owner",
+    "OT operator",
+    "security administrator"
+  ],
+  "limitations": [
+    "Synthetic fixtures only; no external-system operation, professional decision or compliance certification.",
+    "Public local demo identities are not production authentication."
+  ]
+}
